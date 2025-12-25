@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HealthNexus Hospital</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+   html,body{
+    margin:0px;
+    padding:0px;
+   }
+  body{
+    background-color:#f9fbfc;
+    color:#333;
+    font-family: 'Segoe UI', sans-serif;
+    background-image: url('doctors-day-cute-young-handsome-man-lab-coat-glasses-writing-notebook.jpg');
+    background-size:100%;
+    background-position: contain;
+    background-attachment: fixed;
+    font-size:20px;
+    line-height:0.4 ;
+    min-height: 100vh;
+    position: relative;
+    background-repeat: no-repeat;
+  }
+
+
+
+
+    header {
+      background: linear-gradient(135deg, #168ca6, #1dbcd2);
+      color:white;
+      padding:  1rem;
+      text-align: left;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 110;
+    }
+    header h1 {
+      font-size: 3.5rem;
+      margin-bottom: 0.1rem;
+      display:flex;
+      align-items: center;
+      gap:0.8rem;
+    }
+    header p {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+    .header-icon{
+      height:2.0rem;
+      width:auto;
+
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 0.5rem;
+    }
+    /* New Button Styles */
+    .btn {
+      padding: 0.8rem 1.6rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1.3rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      text-decoration: none;
+      outline: none;
+    }
+    .btn-primary {
+     
+      color: white;
+     
+    }
+    .btn-primary:hover {
+      background: none;
+      transform: translateY(-2px);
+     
+    }
+    .btn-secondary {
+      background: none;
+      color: white;
+      backdrop-filter: blur(6px);
+    }
+    .btn-secondary:hover {
+      background: none;
+    }
+    main {
+      padding: 2rem 1rem 1rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      
+    }
+    /* Add this to your existing CSS */
+#welcome-text {
+  color: white;
+  text-align: left;
+  font-size: 2.5rem;
+  line-height: 1.6;
+}
+
+    .section {
+       
+      padding: 2rem;
+      border-radius: 12px;
+     
+      margin-top: 10rem;
+      text-align: left;
+      color:white;
+    }
+    .hidden {
+      display: none;
+    }
+    /* Login Form Box */
+#login {
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  max-width: 450px;
+  margin: 5rem ;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+/* Login Inputs */
+#login input, 
+#login select {
+  width: 20rem;
+  padding: 1.2rem;          /* Increased height */
+  border: 2px solid #168ca6;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  margin-bottom: 1.0rem;
+  transition: 0.3s;
+}
+
+#login input:focus, 
+#login select:focus {
+  outline: none;
+  border-color: #1dbcd2;
+  box-shadow: 0 0 6px rgba(22, 140, 166, 0.6);
+}
+
+/* Login Button */
+#login .btn-primary {
+  background: linear-gradient(135deg, #168ca6, #1dbcd2);
+  color: white;
+  padding: 2rem 2rem;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#login .btn-primary:hover {
+  background: linear-gradient(135deg, #116c81, #1696ab);
+  transform: scale(1.05);
+}
+/* Label spacing inside login form */
+#login label {
+  display: block;
+  font-weight:bold;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;   /* space below label text */
+  text-align: left;
+}
+
+/* Add more gap between groups */
+#login label + input,
+#login label + select {
+  margin-bottom: 1.5rem;   /* bigger gap below input boxes */
+}
+
+
+    label {
+      display: block;
+      margin: 1rem 0 0.5rem;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    .bmi-tips-section {
+      margin-top: 20px;
+      padding: 15px;
+      background: #eef7fa;
+      border-left: 5px solid #168ca6;
+      border-radius: 5px;
+    }
+    footer {
+      background: #0e6b82;
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      margin-top: 32rem;
+    }
+    #chatbot-box {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 130;
+    }
+    #chatbot-container {
+      background: white;
+      border-radius: 12px;
+      width: 360px;
+      max-width: 95vw;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    #chatbot-header {
+      background: linear-gradient(135deg, #168ca6, #1dbcd2);
+      color: white;
+      padding: 1rem;
+      font-weight: bold;
+      text-align: center;
+      position: relative;
+    }
+    #chatbot-close-btn {
+      position: absolute;
+      right: 1rem;
+      top: 1rem;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+    #chatbot-chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      background: #f7fbfc;
+      font-size: 1rem;
+    }
+    #chatbot-input-container {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+    #chatbot-input {
+      flex: 1;
+      padding: 0.6rem 1rem;
+      font-size: 1rem;
+      border: none;
+      outline: none;
+    }
+    #chatbot-send-btn {
+      background: #168ca6;
+      border: none;
+      color: white;
+      padding: 0 1.2rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    #chatbot-send-btn:hover {
+      background: #116c81;
+    }
+    #chatbot-chat .user {
+      background: #d1f0f6;
+      margin: 0.3rem 0;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      align-self: flex-end;
+      max-width: 75%;
+      word-wrap: break-word;
+    }
+    #chatbot-chat .bot {
+      background: #f1f1f1;
+      margin: 0.3rem 0;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      align-self: flex-start;
+      max-width: 75%;
+      word-wrap: break-word;
+    }
+.btn btn-primary
+{
+   background: linear-gradient(135deg, #168ca6, #1dbcd2);
+}
+    .mfa-box {
+        background: #fff;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    .mfa-box input {
+        width: 200px;
+        margin-top: 10px;
+        text-align: center;
+    }
+    .doctor-card {
+        width: 250px;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        border-radius: 12px;
+        padding: 1rem;
+        margin: 10px;
+        background: #f7fbfc;
+    }
+    .doctor-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 0.8rem;
+    }
+    .reviews-list {
+        margin-top: 10px;
+        font-size: 0.9rem;
+        text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <header>
+  <h1>HealthNexus <img src="phonendoscope.png" alt="HealthNexus Icon" class="header-icon" /></h1>
+    <!-- <p>Your Health. Our Priority.</p> -->
+    <nav>
+      <button class="btn btn-secondary" onclick="showSection('home')">Home</button>
+      <button class="btn btn-secondary" onclick="showSection('login')">Login</button>
+      <button class="btn btn-secondary" onclick="showSection('bmi')">BMI Calculator</button>
+      <button class="btn btn-secondary" onclick="showSection('appointment')">Appointment</button>
+      <button class="btn btn-secondary" onclick="showSection('reviews')">Reviews</button>
+      <button class="btn btn-secondary" onclick="showSection('doctors')">Find Your Doctor</button>
+      <button class="btn btn-secondary" aria-label="Open Chatbot" onclick="toggleChatbot()">💬 Chat with us</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="section">
+  <h2 id="welcome-text">Welcome to HealthNexus Hospital</h2>
+  <br id="welcome-text">
+    We offer world-class healthcare services.<br><br><br>
+    Book an appointment, consult doctors,<br> <br><br>calculate BMI, and more!
+  </p>
+</section>
+
+
+    <section id="login" class="section hidden">
+      <h2>Login</h2>
+      <label>Login as:
+        <select id="userType">
+          <option value="patient">Patient</option>
+          <option value="doctor">Doctor</option>
+        </select>
+      </label>
+      <label>Email: <input id="loginEmail" type="email" /></label>
+      <label>Password: <input id="loginPassword" type="password" /></label>
+      <button class="btn btn-primary" onclick="requestMFA()">Login</button>
+      <p id="loginMessage" style="color:red; font-weight:bold; margin-top:10px;"></p>
+    </section>
+    
+    <section id="mfa" class="section hidden">
+        <div class="mfa-box">
+            <h2>Two-Factor Authentication</h2>
+            <p>A verification code has been sent to your email.</p>
+            <label>Enter Code: <input id="mfaCode" type="text" maxlength="6" /></label>
+            <button class="btn btn-primary" onclick="verifyMFA()">Verify Code</button>
+            <p id="mfaMessage" style="color:red; font-weight:bold; margin-top:10px;"></p>
+        </div>
+    </section>
+
+    <section id="bmi" class="section hidden">
+      <h2>BMI Calculator</h2>
+      <label>Height (cm): <input id="height" type="number" /></label>
+      <label>Weight (kg): <input id="weight" type="number" /></label>
+      <button class="btn btn-primary" onclick="calculateBMI()">Calculate BMI</button>
+      <p id="bmiResult" style="margin-top:10px; font-weight:bold;"></p>
+    </section>
+
+    <section id="appointment" class="section hidden">
+      <h2>Book an Appointment</h2>
+      <form id="appointmentForm" onsubmit="submitAppointment(event)">
+        <label>Name: <input type="text" id="appointName" required /></label>
+        <label>Email: <input type="email" id="appointEmail" required /></label>
+        <label>Phone: <input type="tel" id="appointPhone" required /></label>
+        <label>Select Doctor:
+          <select id="appointDoctor" required>
+            <option value="Dr. Samarth Sharma">Dr. Samarth Sharma</option>
+            <option value="Dr. Priya Singh">Dr. Priya Singh</option>
+            <option value="Dr. Ankit Verma">Dr. Ankit Verma</option>
+            <option value="Dr. Preeti Joshi">Dr. Preeti Joshi</option>
+            <option value="Dr. Rahul Mehta">Dr. Rahul Mehta</option>
+          </select>
+        </label>
+        <label>Date: <input type="date" id="appointDate" required /></label>
+        <label>Time: <input type="time" id="appointTime" required /></label>
+        <label>Reason: <textarea id="appointReason" required></textarea></label>
+        <button class="btn btn-primary" type="submit">Book Appointment</button>
+      </form>
+      <p id="appointmentMessage"></p>
+    </section>
+
+    <section id="payment" class="section hidden">
+      <h2>Online Payment</h2><br>
+      <p>Pay consultation or hospital bills securely.</p><br>
+      <label>Amount (INR): <input type="number" id="paymentAmount" min="100" /></label>
+      <button class="btn btn-primary" onclick="payWithRazorpay()">Pay with Razorpay</button>
+      <p id="paymentMessage"></p>
+    </section>
+
+    <section id="reviews" class="section hidden">
+      <h2>Submit Review & Rating</h2>
+      <form id="reviewForm" onsubmit="submitReview(event)">
+        <label>Your Name: <input type="text" id="reviewerName" required /></label>
+        <label>Rating:
+          <select id="reviewRating" required>
+            <option value="5">⭐⭐⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="1">⭐</option>
+          </select>
+        </label>
+        <label>Review: <textarea id="reviewText" required></textarea></label>
+        <button class="btn btn-primary" type="submit">Submit Review</button>
+      </form>
+      <div id="reviews-list"></div>
+    </section>
+
+    <section id="doctors" class="section hidden">
+      <h2>Find Your Doctor</h2>
+      <div style="display:flex;flex-wrap:wrap; gap:20px; justify-content:center;">
+        <div class="doctor-card" onclick="openAppointmentWithDoctor('Dr. Samarth Sharma')">
+          <img src="doctor.png" alt="Dr. Samarth Sharma" />
+          <strong>Dr. Samarth Sharma</strong>
+          <div class="reviews-list">
+              <p>⭐⭐⭐⭐⭐ - "Highly recommend! Very professional."</p>
+              <p>⭐⭐⭐⭐ - "Great advice and friendly staff."</p>
+          </div>
+        </div>
+        <div class="doctor-card" onclick="openAppointmentWithDoctor('Dr. Priya Singh')">
+          <img src="doctor.png" alt="Dr. Priya Singh" />
+          <strong>Dr. Priya Singh</strong>
+          <div class="reviews-list">
+              <p>⭐⭐⭐⭐ - "Excellent doctor, patient and thorough."</p>
+              <p>⭐⭐⭐⭐⭐ - "Best doctor I've ever had."</p>
+          </div>
+        </div>
+        <div class="doctor-card" onclick="openAppointmentWithDoctor('Dr. Ankit Verma')">
+          <img src="doctor.png" alt="Dr. Ankit Verma" />
+          <strong>Dr. Ankit Verma</strong>
+          <div class="reviews-list">
+              <p>⭐⭐⭐ - "Good, but wait times were long."</p>
+              <p>⭐⭐⭐⭐⭐ - "Very knowledgeable and helpful."</p>
+          </div>
+        </div>
+        <div class="doctor-card" onclick="openAppointmentWithDoctor('Dr. Preeti Joshi')">
+          <img src="doctor.png" alt="Dr. Preeti Joshi" />
+          <strong>Dr. Preeti Joshi</strong>
+          <div class="reviews-list">
+              <p>⭐⭐⭐⭐⭐ - "She listens carefully and is very kind."</p>
+          </div>
+        </div>
+        <div class="doctor-card" onclick="openAppointmentWithDoctor('Dr. Rahul Mehta')">
+          <img src="doctor.png" alt="Dr. Rahul Mehta" />
+          <strong>Dr. Rahul Mehta</strong>
+          <div class="reviews-list">
+              <p>⭐⭐⭐⭐ - "A very skilled surgeon."</p>
+              <p>⭐⭐⭐⭐ - "Explained everything clearly."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="display:flex; align-items:left; gap:3rem; max-width:1000px; margin:0; padding: 0 1rem; flex-wrap: wrap; justify-content: left;">
+      <img src="hospital.jpg" alt="Hospital Location" style="width:100px; height:120px; object-fit: centre; border-radius: 4px;" />
+      <address style="color: white; font-style: normal; font-size: 1.3rem;">
+        123 Health Street, New Delhi, India<br /><br /><br />
+        Phone: +91-9876543210<br /><br /><br />
+        Email: info@healthnexus.com
+      </address>
+    </div>
+  </footer>
+
+  <div id="chatbot-box" role="dialog" aria-modal="true" aria-label="HealthNexus Chatbot">
+    <div id="chatbot-container">
+      <div id="chatbot-header">
+        HealthNexus Chatbot
+        <button id="chatbot-close-btn" aria-label="Close Chatbot" onclick="toggleChatbot()">×</button>
+      </div>
+      <div id="chatbot-chat"></div>
+      <div id="chatbot-input-container">
+        <input type="text" id="chatbot-input" placeholder="Type your question..." aria-label="Chatbot input" />
+        <button id="chatbot-send-btn" onclick="sendChat()" aria-label="Send chat message">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    let correctMfaCode = '';
+    let isLoggedIn = false;
+
+    const doctorReviews = {
+        'Dr. Samarth Sharma': [
+            { rating: 5, text: "Highly recommend! Very professional." },
+            { rating: 4, text: "Great advice and friendly staff." }
+        ],
+        'Dr. Priya Singh': [
+            { rating: 4, text: "Excellent doctor, patient and thorough." },
+            { rating: 5, text: "Best doctor I've ever had." }
+        ],
+        'Dr. Ankit Verma': [
+            { rating: 3, text: "Good, but wait times were long." },
+            { rating: 5, text: "Very knowledgeable and helpful." }
+        ],
+        'Dr. Preeti Joshi': [
+            { rating: 5, text: "She listens carefully and is very kind." }
+        ],
+        'Dr. Rahul Mehta': [
+            { rating: 4, text: "A very skilled surgeon." },
+            { rating: 4, text: "Explained everything clearly." }
+        ]
+    };
+
+    function showSection(id) {
+        if (!isLoggedIn && id !== 'home' && id !== 'login' && id !== 'mfa') {
+            alert('Please log in to access this feature.');
+            return;
+        }
+        const sections = document.querySelectorAll('main section');
+        sections.forEach(sec => sec.classList.add('hidden'));
+        const target = document.getElementById(id);
+        if(target) target.classList.remove('hidden');
+        document.getElementById('chatbot-box').style.display = 'none';
+    }
+
+    function requestMFA() {
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value.trim();
+        const loginMessage = document.getElementById('loginMessage');
+        if (!email || !password) {
+            loginMessage.style.chelaolor = 'red';
+            loginMessage.textContent = 'Please enter both email and password.';
+            return;
+        }
+        
+        correctMfaCode = Math.floor(100000 + Math.random() * 900000).toString();
+        console.log('MFA Code:', correctMfaCode);
+        
+        showSection('mfa');
+        const mfaMessage = document.getElementById('mfaMessage');
+        mfaMessage.style.color = 'blue';
+        mfaMessage.textContent = 'A verification code has been sent to your email. (Check console for demo code)';
+    }
+    
+    function verifyMFA() {
+        const enteredCode = document.getElementById('mfaCode').value.trim();
+        const mfaMessage = document.getElementById('mfaMessage');
+        const loginMessage = document.getElementById('loginMessage');
+        const type = document.getElementById('userType').value;
+        
+        if (enteredCode === correctMfaCode) {
+            isLoggedIn = true;
+            loginMessage.style.color = 'green';
+            loginMessage.textContent = `Successfully logged in as ${type}.`;
+            showSection('home');
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('mfaCode').value = '';
+        } else {
+            mfaMessage.style.color = 'red';
+            mfaMessage.textContent = 'Invalid code. Please try again.';
+        }
+    }
+
+    function calculateBMI() {
+        const heightInput = document.getElementById('height');
+        const weightInput = document.getElementById('weight');
+        const result = document.getElementById('bmiResult');
+        const height = parseFloat(heightInput.value);
+        const weight = parseFloat(weightInput.value);
+        if (!height || height <= 0 || !weight || weight <= 0) {
+            result.style.color = 'red';
+            result.textContent = 'Please enter a valid height (cm) and weight (kg).';
+            return;
+        }
+        const heightInMeters = height / 100;
+        const bmi = weight / (heightInMeters * heightInMeters);
+        let category = '';
+        let tips = '';
+
+        if (bmi < 18.5) {
+            category = 'Underweight';
+            tips = 'Focus on nutrient-rich foods, including healthy fats and proteins. Consider consulting a nutritionist.';
+        } else if (bmi < 25) {
+            category = 'Normal weight';
+            tips = 'Maintain a balanced diet and regular exercise to stay in this healthy range.';
+        } else if (bmi < 30) {
+            category = 'Overweight';
+            tips = 'Aim for a balanced diet with a focus on whole foods and incorporate regular physical activity like brisk walking or jogging.';
+        } else {
+            category = 'Obese';
+            tips = 'It is recommended to consult a healthcare professional. Incorporate a calorie-controlled diet and daily exercise to improve health.';
+        }
+
+        result.style.color = 'black';
+        result.innerHTML = `Your BMI is ${bmi.toFixed(2)} (${category})`;
+        
+        const tipsDiv = document.createElement('div');
+        tipsDiv.className = 'bmi-tips-section';
+        tipsDiv.innerHTML = `<h4>Health Tip:</h4><p>${tips}</p>`;
+        
+        const existingTips = document.querySelector('.bmi-tips-section');
+        if (existingTips) {
+            existingTips.remove();
+        }
+        result.parentNode.insertBefore(tipsDiv, result.nextSibling);
+    }
+
+    function submitAppointment(e) {
+        e.preventDefault();
+        const doctor = document.getElementById('appointDoctor').value;
+        const date = document.getElementById('appointDate').value;
+        const time = document.getElementById('appointTime').value;
+        document.getElementById('appointmentMessage').textContent =
+            'Appointment booked with ' + doctor + ' on ' + date + ' at ' + time + '.';
+        document.getElementById('appointmentForm').reset();
+        showSection('payment');
+    }
+
+    let reviews = [];
+    function submitReview(e) {
+        e.preventDefault();
+        const name = document.getElementById('reviewerName').value;
+        const rating = document.getElementById('reviewRating').value;
+        const text = document.getElementById('reviewText').value;
+        reviews.push({ name, rating, text });
+        displayReviews();
+        document.getElementById('reviewForm').reset();
+    }
+    function displayReviews() {
+        const reviewsList = document.getElementById('reviews-list');
+        reviewsList.innerHTML = reviews
+            .map(
+                (rev) =>
+                `<div class="review-card"><strong>${rev.name}</strong> <span class="stars">${'⭐'.repeat(
+                    rev.rating
+                )}</span><p>${rev.text}</p></div>`
+            )
+            .join('');
+    }
+
+    function toggleChatbot() {
+        const box = document.getElementById('chatbot-box');
+        if (box.style.display === 'flex') {
+            box.style.display = 'none';
+        } else {
+            box.style.display = 'flex';
+            document.getElementById('chatbot-input').focus();
+        }
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            document.getElementById('chatbot-box').style.display = 'none';
+        }
+    });
+    function sendChat() {
+        const input = document.getElementById('chatbot-input');
+        const chat = document.getElementById('chatbot-chat');
+        if (!input.value.trim()) return;
+        chat.innerHTML += `<div class="user"><strong>You:</strong> ${input.value}</div>`;
+        let reply = "I'm here to help you with Appointments, BMI checks, and Payments.";
+        const text = input.value.toLowerCase();
+        if (text.includes('hello')) reply = 'Hello! How can I assist you?';
+        if (text.includes('doctor')) reply = "Please go to 'Appointment' to book with doctors.";
+        if (text.includes('bmi')) reply = 'Visit our BMI calculator to check your health!';
+        if (text.includes('payment')) reply = 'You can pay securely via the Payment tab.';
+        if (text.includes('thank')) reply = "You're welcome! Stay healthy.";
+        chat.innerHTML += `<div class="bot"><strong>Bot:</strong> ${reply}</div>`;
+        input.value = '';
+        chat.scrollTop = chat.scrollHeight;
+    }
+    function openAppointmentWithDoctor(doctorName) {
+        showSection('appointment');
+        const doctorSelect = document.getElementById('appointDoctor');
+        doctorSelect.value = doctorName;
+        document.getElementById('appointDate').focus();
+    }
+    function payWithRazorpay() {
+        let amt = parseInt(document.getElementById('paymentAmount').value);
+        const paymentMessage = document.getElementById('paymentMessage');
+        if (!amt || amt < 100) {
+            paymentMessage.textContent = 'Enter valid amount (Minimum ₹100).';
+            return;
+        }
+        var options = {
+            key: 'RAZORPAY_KEY_HERE',
+            amount: amt * 100,
+            currency: 'INR',
+            name: 'HealthNexus Hospital',
+            description: 'Hospital Bill Payment',
+            handler: function (response) {
+                paymentMessage.textContent =
+                    'Payment successful! Payment ID: ' + response.razorpay_payment_id;
+            },
+            prefill: { name: '', email: '' },
+            theme: { color: '#168ca6' },
+        };
+        var rzp = new Razorpay(options);
+        rzp.open();
+    }
+  </script>
+</body>
+</html>
